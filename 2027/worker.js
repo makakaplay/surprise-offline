@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='ny2027-1', CACHE='solnyshko-'+VERSION, ROOT=new URL('./',self.location.href), SOURCE=new URL('https://remakeai-site.github.io/solnyshko-our-first-home/');let job=null;
+const VERSION='ny2027-2', CACHE='solnyshko-'+VERSION, ROOT=new URL('./',self.location.href), SOURCE=new URL('https://remakeai-site.github.io/solnyshko-our-first-home/');let job=null;
 const link=p=>new URL(p,ROOT).href, virtual=p=>link(p==='index.html'?'scene.html':p), original=p=>new URL(p,SOURCE).href;
 const shell=['','index.html','offline.webmanifest','assets.json','cover.png','icon192.png','gift-manifest.json','one.bin','two.bin','sun.bin','heart.bin','home.bin','film.bin'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);for(const p of shell){const r=await fetch(link(p),{cache:'reload'});if(!r.ok)throw Error('shell '+p);await c.put(link(p),r);}await self.skipWaiting();})()));
